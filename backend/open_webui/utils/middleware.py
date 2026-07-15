@@ -2760,13 +2760,28 @@ async def process_chat_payload(request, form_data, user, metadata, model):
             # (e.g. pipe functions) can access all tools including MCP and builtins.
             metadata['tools'] = tools_dict
 
+            # LocalCare guard: never inject tools into the Ollama payload for models
+            # that have explicitly disabled builtin_tools capability (e.g. medgemma).
+            # MedGemma does not support Ollama's tools API and returns an error/refusal
+            # when a tools array is present in the request, regardless of the source
+            # (builtin, user-selected, or filter inlet).
+            _model_supports_tools = (
+                model.get('info', {}).get('meta', {}).get('capabilities') or {}
+            ).get('builtin_tools', True)
+
             if metadata.get('params', {}).get('function_calling') != 'legacy':
                 # If the function calling is native, then call the tools function calling handler
-                form_data['tools'] = [
-                    {'type': 'function', 'function': tool.get('spec', {})} for tool in tools_dict.values()
-                ]
-                if inlet_filter_tools:
-                    form_data['tools'].extend(inlet_filter_tools)
+                if _model_supports_tools:
+                    form_data['tools'] = [
+                        {'type': 'function', 'function': tool.get('spec', {})} for tool in tools_dict.values()
+                    ]
+                    if inlet_filter_tools:
+                        form_data['tools'].extend(inlet_filter_tools)
+                else:
+                    # Model does not support native tools; strip any tool array to
+                    # prevent Ollama/provider errors. Tools are still in metadata
+                    # so filter/pipe functions can access them.
+                    form_data.pop('tools', None)
             else:
                 # If the function calling is not native, then call the tools function calling handler
                 try:
