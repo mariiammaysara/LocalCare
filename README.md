@@ -1,7 +1,8 @@
 <div align="center">
   <h1>LocalCare</h1>
   <p><strong>Private Local Healthcare AI Assistant</strong></p>
-  <!-- Drop your screenshot at docs/assets/screenshot.png -->
+  <br />
+  <!-- Drop your screenshot at docs/assets/result.png -->
   <img src="docs/assets/result.png" width="600" style="display: block; margin: 20px auto; max-width: 100%; border-radius: 8px;" alt="LocalCare Screenshot" />
 </div>
 
@@ -15,47 +16,31 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 ## Table of Contents
 
 * [Tech Stack](#tech-stack)
-* [About MedGemma 4B](#about-medgemma-4b)
 * [Why LocalCare?](#why-localcare)
 * [System Architecture](#system-architecture)
 * [Case Study: Developing LocalCare](#case-study-developing-localcare)
 * [Engineering Deep-Dive: Diagnosing an Intermittent Model Refusal](#engineering-deep-dive-diagnosing-an-intermittent-model-refusal)
-* [Limitations \& Known Constraints](#limitations--known-constraints)
 * [Local Evaluation Results](#local-evaluation-results)
 * [Getting Started](#getting-started)
-* [Configuration](#configuration)
-* [Contributing](#contributing)
+* [Limitations \& Known Constraints](#limitations--known-constraints)
 * [Future Work](#future-work)
 * [License](#license)
-* [Mariam Maysara](#mariam-maysara)
 
 ---
 
 ## Tech Stack
 
 * **Frontend:** Svelte, Tailwind CSS v4
-
 * **Backend:** FastAPI, Python
-
 * **Inference Engine:** Ollama + [MedGemma 4B](https://huggingface.co/google/medgemma-4b-it) (Google)
-
 * **Database & Vector Search:** PostgreSQL, pgvector extension
-
 * **Deployment:** Docker, Docker Compose
 
----
+### About MedGemma 4B
 
-## About MedGemma 4B
+MedGemma is a specialized medical multimodal model developed by Google (released in 2025). It integrates a SigLIP vision-language encoder pre-trained on diverse medical imaging (chest X-rays, dermatology, ophthalmology, and histopathology).
 
-LocalCare is powered by **[MedGemma 4B IT](https://huggingface.co/google/medgemma-4b-it)**, a specialized medical multimodal AI model developed by Google (released in 2025). 
-
-### Key Characteristics
-* **Architecture:** Built on Google's Gemma 3 architecture with 4 billion parameters.
-* **Multimodal Input:** Integrates a SigLIP vision-language encoder pre-trained on diverse de-identified medical imaging data (including chest X-rays, dermatology, ophthalmology fundus, and histopathology slides).
-* **Clinical Tasks:** Optimized for medical image description, clinical QA, and clinical report summarization.
-
-### Performance
-MedGemma 4B is optimized for medical visual and textual tasks, achieving strong results on standard healthcare benchmarks (such as MIMIC-CXR, SLAKE, and DermMCQA) compared to general-purpose base models. For detailed evaluation metrics, refer to the [Google MedGemma Model Card](https://huggingface.co/google/medgemma-4b-it).
+MedGemma was selected because it is optimized for medical question answering, report summarization, and multimodal medical understanding. See Google's official [MedGemma Model Card](https://huggingface.co/google/medgemma-4b-it) for detailed benchmarks.
 
 ---
 
@@ -98,53 +83,27 @@ LocalCare uses Ollama's `nomic-embed-text` for embeddings instead of the default
 ```text
 localcare/
 ├── backend/                  # FastAPI server & Ollama/RAG middleware
-│   ├── open_webui/           # Core server code & business logic
-│   │   ├── utils/            # Utilities (models capabilities, tools, auth)
-│   │   └── routers/          # API route definitions
-│   └── data/                 # SQLite fallback database & document storage
 ├── src/                      # SvelteKit frontend web application source
-│   ├── lib/                  # Reusable UI components & utilities
-│   └── routes/               # SvelteKit routing & page layouts
 ├── static/                   # Static branding assets (custom logos, favicons)
-├── scripts/                  # Evaluation & automation scripts
 ├── results/                  # Local evaluation results & JSON logs
 └── docker-compose.yml        # Multi-container production deployment config
 ```
 
 ---
 
-# Case Study: Developing LocalCare
+## Case Study: Developing LocalCare
 
-## The Problem
-Healthcare organizations increasingly want to use AI for clinical assistance. However, they face key challenges:
-1. **Data Privacy:** Cloud-hosted models send sensitive patient data to external servers, making data governance and on-premise deployment requirements harder to satisfy.
-2. **Infrastructure Costs:** Paying for monthly cloud API usage is expensive at scale.
-3. **Lack of Specialization:** Standard AI interfaces lack medical branding and optimized layouts for healthcare workers during long shifts.
+Healthcare organizations increasingly want to use AI for clinical assistance but face critical concerns regarding patient data privacy, recurring cloud API costs, and standard interfaces that lack medical branding or layouts optimized for long clinical shifts. 
 
----
+To address this, LocalCare transforms Open WebUI into a fully branded, offline healthcare assistant with local LLM inference, local vector search, and customizable disclaimers.
 
-## The Solution
-I built LocalCare by transforming Open WebUI into a fully branded offline healthcare assistant:
-* **Local Inference:** Integrated the medgemma model via Ollama for offline processing.
-
-* **Medical Theme:** Customized the interface with a dark background (#0a0b0f) to reduce eye strain, and a modern medical violet accent (#7c6af7).
-
-* **Vector Database:** Configured PostgreSQL with the pgvector extension to replace SQLite, enabling fast local document search (Local RAG).
-
----
-
-## My Contributions
+### My Contributions
 
 * **Database Migration:** Replaced the default SQLite database backend with PostgreSQL and pgvector for scalable production use.
-
 * **Inference Pipeline:** Integrated the specialized medgemma model through local Ollama servers.
-
 * **RAG Implementation:** Engineered a fully local Retrieval-Augmented Generation (RAG) pipeline using local text embeddings.
-
 * **UI Rebranding:** Redesigned the user interface with medical-focused dark theme branding and colors.
-
 * **Deployment Infrastructure:** Engineered the multi-container Docker Compose setup for simple on-premise installation.
-
 * **Application Customization:** Customized default prompts, model name aliasing, logos, and favicons.
 
 ---
@@ -158,60 +117,6 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 **Fix:** Added a capability guard in the middleware that strips `form_data['tools']` entirely for any model with `builtin_tools=False`, regardless of where the tools array originated (user selection, filter inlets, or session carryover).
 
 **Verification:** 10/10 identical requests succeeded post-fix; a controlled re-injection of the tools payload reproduced the original HTTP 400 to confirm the exact failure mode; confirmed the guard is scoped only to medgemma/LocalCare and does not affect tool-calling models.
-
----
-
-## Key Features
-
-* ✅ **Offline LLM Inference:** Run queries without internet connectivity.
-
-* ✅ **Clinical Information Support:** Answer clinical questions and summarize medical information using MedGemma.
-
-* ✅ **Local Document Search (RAG):** Upload and search medical documents locally.
-
-* ✅ **Healthcare-Focused UI:** Dark theme designed for hospital environments.
-
-* ✅ **White-Label Branding:** Completely customizable logo, favicon, and app name.
-
-* ✅ **Docker Deployment:** Single-command setup for the entire stack.
-
-* ✅ **PostgreSQL Vector Database:** Robust storage and retrieval of semantic embeddings.
-
-* ✅ **Custom System Prompts:** Default safety checks and medical disclaimers built-in.
-
----
-
-## What I Learned
-
-* **White-Labeling Large Projects:** Extending large open-source codebases while maintaining compatibility with upstream repositories.
-
-* **Local AI Infrastructure:** Running offline LLM servers and vector databases on local hardware.
-
-* **Database Optimization:** Migrating from file-based databases to production-grade PostgreSQL with vector extensions.
-
-* **Privacy-First Design:** Architecting software where data privacy is guaranteed by infrastructure design.
-
----
-
-## Business Impact
-
-* **Data Locality:** Designed with data-locality principles that align with common privacy requirements — not a certified compliant solution.
-
-* **Zero API Costs:** No recurring API fees for external model calls.
-
-* **Branded Solution:** Custom white-labeled experience that builds trust with patients and doctors.
-
----
-
-## Limitations & Known Constraints
-
-* **Multi-turn conversations are not part of MedGemma's evaluation scope.** The model was benchmarked primarily on single-turn tasks. Since LocalCare is a chat interface, response quality in extended conversations may not match reported benchmark results.
-
-* **Language support is English-first.** MedGemma's official evaluations were conducted primarily in English. Arabic and other language responses are experimental and have not been validated against any clinical standard.
-
-* **Outputs require independent verification.** Per Google's own model card: *"Outputs from MedGemma should be considered preliminary and require independent verification, clinical correlation, and further investigation."*
-
-* **Not a clinical decision tool.** MedGemma is not intended to directly inform clinical diagnosis, patient management, or treatment decisions. LocalCare inherits this constraint by design.
 
 ---
 
@@ -273,8 +178,8 @@ If you want to run the platform as a complete, pre-configured product:
 
 1. **Clone the Repository:**
    ```bash
-    git clone https://github.com/mariiammaysara/LocalCare.git
-    cd LocalCare
+   git clone https://github.com/mariiammaysara/LocalCare.git
+   cd LocalCare
    ```
 
 2. **Configure Environment Variables:**
@@ -376,20 +281,12 @@ If you are testing against a **clean Open WebUI instance** (not LocalCare's modi
 
 ---
 
-## Configuration
+## Limitations & Known Constraints
 
-All configuration variables are defined in the [.env.example](.env.example) template file. Copy this template to create your `.env` configuration file.
-
----
-
-## Contributing
-
-Contributions are welcome! If you want to improve LocalCare, please follow these steps:
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature`).
-3. Make your changes and commit them cleanly.
-4. Push to your branch (`git push origin feature/your-feature`).
-5. Open a Pull Request.
+* **Multi-turn conversations are not part of MedGemma's evaluation scope.** The model was benchmarked primarily on single-turn tasks. Since LocalCare is a chat interface, response quality in extended conversations may not match reported benchmark results.
+* **Language support is English-first.** MedGemma's official evaluations were conducted primarily in English. Arabic and other language responses are experimental and have not been validated against any clinical standard.
+* **Outputs require independent verification.** Per Google's own model card: *"Outputs from MedGemma should be considered preliminary and require independent verification, clinical correlation, and further investigation."*
+* **Not a clinical decision tool.** MedGemma is not intended to directly inform clinical diagnosis, patient management, or treatment decisions. LocalCare inherits this constraint by design.
 
 ---
 
@@ -414,4 +311,3 @@ Contributions are welcome! If you want to improve LocalCare, please follow these
 <div align="center">
   © <a href="http://mariammaysara.com">Mariam Maysara</a>
 </div>
-
