@@ -19,20 +19,13 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 * [Why LocalCare?](#why-localcare)
 * [System Architecture](#system-architecture)
 * [Case Study: Developing LocalCare](#case-study-developing-localcare)
-  * [The Problem](#the-problem)
-  * [The Solution](#the-solution)
-  * [My Contributions](#my-contributions)
-  * [Engineering Deep-Dive: Diagnosing an Intermittent Model Refusal](#engineering-deep-dive-diagnosing-an-intermittent-model-refusal)
-  * [Key Features](#key-features)
-  * [What I Learned](#what-i-learned)
-  * [Business Impact](#business-impact)
+* [Engineering Deep-Dive: Diagnosing an Intermittent Model Refusal](#engineering-deep-dive-diagnosing-an-intermittent-model-refusal)
 * [Limitations \& Known Constraints](#limitations--known-constraints)
 * [Local Evaluation Results](#local-evaluation-results)
 * [Getting Started](#getting-started)
-  * [Pathway A: For Users (Production Stack)](#pathway-a-for-users-running-the-production-stack)
-  * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
 * [Configuration](#configuration)
 * [Contributing](#contributing)
+* [Future Work](#future-work)
 * [License](#license)
 * [Mariam Maysara](#mariam-maysara)
 
@@ -61,12 +54,8 @@ LocalCare is powered by **[MedGemma 4B IT](https://huggingface.co/google/medgemm
 * **Multimodal Input:** Integrates a SigLIP vision-language encoder pre-trained on diverse de-identified medical imaging data (including chest X-rays, dermatology, ophthalmology fundus, and histopathology slides).
 * **Clinical Tasks:** Optimized for medical image description, clinical QA, and clinical report summarization.
 
-### Benchmark Performance
-MedGemma 4B shows strong baseline performance on healthcare datasets:
-* **MIMIC CXR** (Chest X-ray macro F1 for top 5 conditions): **88.9** (vs. Gemma 3 4B: 81.2)
-* **SLAKE** (Radiology Visual QA - Tokenized F1): **72.3** (vs. Gemma 3 4B: 40.2)
-* **DermMCQA** (Teledermatology MCQ Accuracy): **71.8** (vs. Gemma 3 4B: 52.5)
-* **PathMCQA** (Histopathology MCQ Accuracy): **69.8** (vs. Gemma 3 4B: 37.1)
+### Performance
+MedGemma 4B is optimized for medical visual and textual tasks, achieving strong results on standard healthcare benchmarks (such as MIMIC-CXR, SLAKE, and DermMCQA) compared to general-purpose base models. For detailed evaluation metrics, refer to the [Google MedGemma Model Card](https://huggingface.co/google/medgemma-4b-it).
 
 ---
 
@@ -176,7 +165,7 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 
 * ✅ **Offline LLM Inference:** Run queries without internet connectivity.
 
-* ✅ **Medical Information Assistant:** Access domain-specific medical advice powered by medgemma.
+* ✅ **Clinical Information Support:** Answer clinical questions and summarize medical information using MedGemma.
 
 * ✅ **Local Document Search (RAG):** Upload and search medical documents locally.
 
@@ -230,6 +219,13 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 
 The raw data for these tests is stored in [results/evaluation_results.json](results/evaluation_results.json).
 
+| Metric | Value |
+| :--- | :---: |
+| Avg Response Time | 16.8 sec |
+| P95 Response Time | 27.1 sec |
+| Refusal Rate (EN/AR) | 0% |
+| External Cloud API Calls | 0 |
+
 ### Multi-Turn Degradation Test
 
 Across 3 threads (4 turns each), response length and coherence remained stable through the final turn — no degradation pattern observed.
@@ -258,6 +254,12 @@ Across 3 threads (4 turns each), response length and coherence remained stable t
 
 > [!WARNING]
 > **Arabic Medical Terminology Note:** While the refusal rate was 0/12 in both languages, manual review of Arabic responses surfaced a translation ambiguity — the term "تشنجات" (which can mean both "muscle cramps" and "seizures") caused the model to answer about seizures/epilepsy when the intended question was about muscle cramps. This is not a refusal, but a clinically significant sense-disambiguation error. Arabic responses should be verified carefully, especially for medical terms with multiple senses.
+
+**Testing Environment:**
+* **GPU:** NVIDIA GeForce RTX 4050 Laptop GPU (6GB VRAM)
+* **OS:** Windows 11
+* **Inference Engine:** Ollama v0.1.48+
+* **Model:** MedGemma 4.3B (medgemma:latest)
 
 ---
 
@@ -388,6 +390,16 @@ Contributions are welcome! If you want to improve LocalCare, please follow these
 3. Make your changes and commit them cleanly.
 4. Push to your branch (`git push origin feature/your-feature`).
 5. Open a Pull Request.
+
+---
+
+## Future Work
+
+* **OCR Support:** Direct digitizing of scanned handwritten prescriptions and medical reports.
+* **DICOM Viewer Integration:** Inline rendering and analysis of clinical imaging formats.
+* **Arabic Medical Lexicon:** Finetuning or prompt optimization for clinical terminology in Arabic dialects.
+* **Multi-User Role Management:** Access controls for clinical staff vs administrative personnel.
+* **Audit Logging:** Tamper-proof logging for local data governance verification.
 
 ---
 
