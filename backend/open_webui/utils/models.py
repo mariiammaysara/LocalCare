@@ -34,7 +34,7 @@ async def fetch_ollama_models(request: Request, user: UserModel = None):
     return [
         {
             'id': model['model'],
-            'name': model['name'],
+            'name': 'LocalCare' if 'medgemma' in model['model'] else model['name'],
             'object': 'model',
             'created': 0,
             'owned_by': 'ollama',
