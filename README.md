@@ -254,6 +254,21 @@ ollama pull medgemma:latest
    ```
    The development frontend will run at `http://localhost:5173`, proxying backend requests to port `8080`.
 
+#### ⚠️ Known Issue: "does not support tools" Error
+
+When running MedGemma through Open WebUI for the first time, you may encounter the following error in the browser console or network tab:
+
+```
+registry.ollama.ai/library/medgemma:latest does not support tools
+```
+
+**Why it happens:** Open WebUI automatically attaches tool/function definitions (web search, code interpreter, terminal) to every outgoing request. MedGemma does not support Ollama's tools API, so the request is rejected before the model even receives it.
+
+**This is already fixed in LocalCare.** The backend ([`utils/models.py`](backend/open_webui/utils/models.py)) automatically disables `builtin_tools`, `web_search`, `code_interpreter`, and `terminal` capabilities for any model whose ID contains `medgemma`, without requiring any manual Admin Panel configuration.
+
+If you are testing against a **clean Open WebUI instance** (not LocalCare's modified backend), you can fix it manually:
+> Admin Panel → Settings → Models → medgemma → uncheck Builtin Tools, Web Search, Code Interpreter, and Terminal under Capabilities.
+
 ---
 
 ## Configuration
