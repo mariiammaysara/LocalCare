@@ -1,7 +1,7 @@
 <div align="center">
   <h1>LocalCare</h1>
   <p><strong>Private Local Healthcare AI Assistant</strong></p>
-  <img src="/branding/demo.gif" width="800" alt="LocalCare Demo" />
+  <img src="/branding/demo.gif" width="720" alt="LocalCare Demo" />
 </div>
 
 <br />
@@ -28,6 +28,7 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 * [Configuration](#configuration)
 * [Contributing](#contributing)
 * [License](#license)
+* [Mariam Maysara](#mariam-maysara)
 
 ---
 
@@ -253,14 +254,6 @@ ollama pull medgemma:latest
    ```
    The development frontend will run at `http://localhost:5173`, proxying backend requests to port `8080`.
 
-#### Known Issue: MedGemma Tool-Calling Error
-
-> **Error:** `registry.ollama.ai/library/medgemma:latest does not support tools`
-
-This is a known incompatibility documented in the [freeCodeCamp MedGemma tutorial](https://www.freecodecamp.org/news/build-your-own-healthcare-ai-assistant-with-medgemma-ollama-and-open-webui/). MedGemma, like base Gemma 3, does not support Ollama's tools/function-calling API. Open WebUI enables built-in tools by default on all models, which causes every request to be rejected before the model even sees it.
-
-**Fix applied in LocalCare (`backend/open_webui/utils/models.py`):** The `get_all_models()` function now automatically overrides capabilities for any model whose ID contains `medgemma` or `localcare`, forcing `builtin_tools`, `web_search`, `code_interpreter`, and `terminal` to `False`. This disables the tool-calling features that MedGemma cannot handle, without requiring any manual Admin Panel configuration.
-
 ---
 
 ## Configuration
@@ -286,6 +279,10 @@ This project is licensed under the MIT License. You are free to use, modify, and
 
 ---
 
+## Mariam Maysara
+
+Built on top of [Open WebUI](https://github.com/open-webui/open-webui) and extended with healthcare-focused branding, offline AI infrastructure, local RAG capabilities, and production-oriented deployment.
+
 <div align="center">
-  <p>Implemented by <a href="https://github.com/mariammaysara">Mariam Maysara</a></p>
+  <p><a href="https://github.com/mariammaysara">github.com/mariammaysara</a></p>
 </div>
