@@ -19,19 +19,16 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
   * [The Problem](#the-problem)
   * [The Solution](#the-solution)
   * [My Contributions](#my-contributions)
-  * [Engineering Highlights](#engineering-highlights)
   * [Key Features](#key-features)
   * [What I Learned](#what-i-learned)
   * [Business Impact](#business-impact)
-  * [Screenshots](#screenshots)
+  * [Demo](#demo)
 * [Getting Started](#getting-started)
   * [Pathway A: For Users (Production Stack)](#pathway-a-for-users-running-the-production-stack)
   * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
 * [Configuration](#configuration)
 * [Contributing](#contributing)
 * [License](#license)
-* [Acknowledgments](#acknowledgments)
-* [Contact](#contact)
 
 ---
 
@@ -119,24 +116,6 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 
 ---
 
-## Engineering Highlights
-
-* **White-Label Customization:** Adapted Open WebUI into a fully white-labeled healthcare platform.
-
-* **Scalable Vector Search:** Replaced SQLite with PostgreSQL and pgvector for scalable local vector search.
-
-* **Offline Inference Integration:** Integrated MedGemma through Ollama for fully offline inference.
-
-* **Local RAG Pipeline:** Engineered a fully local Retrieval-Augmented Generation (RAG) pipeline using sentence-transformers/all-MiniLM-L6-v2 embeddings and PostgreSQL + pgvector.
-
-* **Model Routing and Prompts:** Configured custom system prompts and model routing optimized for healthcare use.
-
-* **On-Premise Deployment:** Created a Docker-based deployment for reproducible on-premise installations.
-
-* **Theme Redesign:** Engineered the UI with a medical-focused dark theme and branding.
-
----
-
 ## Key Features
 
 * ✅ **Offline LLM Inference:** Run queries without internet connectivity.
@@ -171,7 +150,7 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 
 ## Business Impact
 
-* **On-Premise Compliance:** Designed for on-premise deployments where patient data remains inside the organization, helping satisfy data protection requirements.
+* **Data Locality:** Designed with data-locality principles that align with common privacy requirements — not a certified compliant solution.
 
 * **Zero API Costs:** No recurring API fees for external model calls.
 
@@ -179,10 +158,11 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 
 ---
 
-## Screenshots
+## Demo
 
-### Chat Interface
-![LocalCare Chat Interface](/branding/screenshot.png)
+<div align="center">
+  <img src="/branding/demo.gif" alt="LocalCare Demo" width="100%" />
+</div>
 
 ---
 
@@ -282,11 +262,35 @@ ollama pull medgemma:latest
    ```
    The development frontend will run at `http://localhost:5173`, proxying backend requests to port `8080`.
 
+#### Known Issues & Fixes (from the freeCodeCamp Tutorial)
+
+This project was built following the [freeCodeCamp MedGemma + Ollama + Open WebUI tutorial](https://www.freecodecamp.org/news/build-healthcare-ai-assistant-medgemma-ollama-open-webui/). During development, we ran into the following issues and resolved them:
+
+**Issue: `start_windows.bat` fails with "The system cannot find the file specified"**
+The `.bat` script tries to generate a secret key using CMD commands that fail on modern Windows.
+> **Fix:** Set `WEBUI_SECRET_KEY` manually before running the script:
+> ```powershell
+> $env:WEBUI_SECRET_KEY="localcare_secure_secret_key"
+> .\start_windows.bat
+> ```
+> Run this from **inside the `backend/` folder**, not the repo root.
+
+**Issue: `No Access-Control-Allow-Origin` CORS errors in the browser**
+When running the Vite dev server (`localhost:5173`) alongside the backend (`localhost:8080`), the browser blocks cross-origin asset requests.
+> **Fix:** Add both origins to the `CORS_ALLOW_ORIGIN` variable in your `.env` file:
+> ```ini
+> CORS_ALLOW_ORIGIN="http://localhost:5173;http://localhost:8080"
+> ```
+
+**Issue: MedGemma refuses questions with "does not support tools" error**
+Open WebUI attaches tool/function calling metadata to every request by default. MedGemma (based on Gemma 3) does not support the Ollama tools API, causing every message to be rejected before the model sees it.
+> **Fix:** In `backend/open_webui/utils/models.py`, we added a programmatic override that automatically disables `builtin_tools`, `web_search`, `code_interpreter`, and `terminal` capabilities for any model with `medgemma` in its ID. No manual Admin Panel changes required.
+
 ---
 
 ## Configuration
 
-All configuration variables are defined in the [.env.example](file:///c:/Users/ahmed/Desktop/LocalCare/localcare/.env.example) template file. Copy this template to create your `.env` configuration file.
+All configuration variables are defined in the [.env.example](.env.example) template file. Copy this template to create your `.env` configuration file.
 
 ---
 
@@ -306,12 +310,6 @@ Contributions are welcome! If you want to improve LocalCare, please follow these
 This project is licensed under the MIT License. You are free to use, modify, and distribute this software for personal or commercial applications.
 
 ---
-
-## Acknowledgments
-
-LocalCare is built on top of the [Open WebUI](https://github.com/open-webui/open-webui) open-source project and extends it with healthcare-focused branding, offline AI infrastructure, local RAG capabilities, and production-oriented deployment.
-
-## Contact
 
 <div align="center">
   <p>Implemented by <a href="https://github.com/mariammaysara">Mariam Maysara</a></p>
