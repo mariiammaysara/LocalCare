@@ -28,8 +28,6 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
   * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
 * [Configuration](#configuration)
 * [Contributing](#contributing)
-* [License](#license)
-* [Mariam Maysara](#mariam-maysara)
 
 ---
 
@@ -301,14 +299,14 @@ Contributions are welcome! If you want to improve LocalCare, please follow these
 
 ---
 
-## License
-
-**Code:** MIT — [LocalCare codebase](https://github.com/mariiammaysara/LocalCare)
-
-**Model:** [google/medgemma-4b-it](https://huggingface.co/google/medgemma-4b-it) — governed by Google's HAI-DEF terms of use, not this repo's MIT license.
-
----
-
-## Mariam Maysara
-
-Built on [Open WebUI](https://github.com/open-webui/open-webui) · [github.com/mariammaysara](https://github.com/mariammaysara)
+<div align="center">
+  <sub>
+    Code: <a href="https://github.com/mariiammaysara/LocalCare/blob/main/LICENSE">MIT</a> &nbsp;•&nbsp; 
+    Model: <a href="https://huggingface.co/google/medgemma-4b-it">Google HAI-DEF</a> &nbsp;•&nbsp; 
+    Core: <a href="https://github.com/open-webui/open-webui">Open WebUI</a>
+  </sub>
+  <br />
+  <sub>
+    Developed by <a href="https://github.com/mariammaysara">Mariam Maysara</a>
+  </sub>
+</div>
