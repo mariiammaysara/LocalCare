@@ -38,9 +38,13 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 ## Tech Stack
 
 * **Frontend:** Svelte, Tailwind CSS v4
+
 * **Backend:** FastAPI, Python
+
 * **Inference Engine:** Ollama (running medgemma)
+
 * **Database & Vector Search:** PostgreSQL, pgvector extension
+
 * **Deployment:** Docker, Docker Compose
 
 ---
@@ -92,7 +96,9 @@ Healthcare organizations increasingly want to use AI for clinical assistance. Ho
 ## The Solution
 I built LocalCare by transforming Open WebUI into a fully branded offline healthcare assistant:
 * **Local Inference:** Integrated the medgemma model via Ollama for offline processing.
+
 * **Medical Theme:** Customized the interface with a dark background (#0a0b0f) to reduce eye strain, and a modern medical violet accent (#7c6af7).
+
 * **Vector Database:** Configured PostgreSQL with the pgvector extension to replace SQLite, enabling fast local document search (Local RAG).
 
 ---
@@ -100,10 +106,15 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 ## My Contributions
 
 * **Database Migration:** Replaced the default SQLite database backend with PostgreSQL and pgvector for scalable production use.
+
 * **Inference Pipeline:** Integrated the specialized medgemma model through local Ollama servers.
+
 * **RAG Implementation:** Engineered a fully local Retrieval-Augmented Generation (RAG) pipeline using local text embeddings.
+
 * **UI Rebranding:** Redesigned the user interface with medical-focused dark theme branding and colors.
+
 * **Deployment Infrastructure:** Engineered the multi-container Docker Compose setup for simple on-premise installation.
+
 * **Application Customization:** Customized default prompts, model name aliasing, logos, and favicons.
 
 ---
@@ -111,11 +122,17 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 ## Engineering Highlights
 
 * **White-Label Customization:** Adapted Open WebUI into a fully white-labeled healthcare platform.
+
 * **Scalable Vector Search:** Replaced SQLite with PostgreSQL and pgvector for scalable local vector search.
+
 * **Offline Inference Integration:** Integrated MedGemma through Ollama for fully offline inference.
+
 * **Local RAG Pipeline:** Engineered a fully local Retrieval-Augmented Generation (RAG) pipeline using sentence-transformers/all-MiniLM-L6-v2 embeddings and PostgreSQL + pgvector.
+
 * **Model Routing and Prompts:** Configured custom system prompts and model routing optimized for healthcare use.
+
 * **On-Premise Deployment:** Created a Docker-based deployment for reproducible on-premise installations.
+
 * **Theme Redesign:** Engineered the UI with a medical-focused dark theme and branding.
 
 ---
@@ -123,12 +140,19 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 ## Key Features
 
 * ✅ **Offline LLM Inference:** Run queries without internet connectivity.
+
 * ✅ **Medical Information Assistant:** Access domain-specific medical advice powered by medgemma.
+
 * ✅ **Local Document Search (RAG):** Upload and search medical documents locally.
+
 * ✅ **Healthcare-Focused UI:** Dark theme designed for hospital environments.
+
 * ✅ **White-Label Branding:** Completely customizable logo, favicon, and app name.
+
 * ✅ **Docker Deployment:** Single-command setup for the entire stack.
+
 * ✅ **PostgreSQL Vector Database:** Robust storage and retrieval of semantic embeddings.
+
 * ✅ **Custom System Prompts:** Default safety checks and medical disclaimers built-in.
 
 ---
@@ -136,8 +160,11 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 ## What I Learned
 
 * **White-Labeling Large Projects:** Extending large open-source codebases while maintaining compatibility with upstream repositories.
+
 * **Local AI Infrastructure:** Running offline LLM servers and vector databases on local hardware.
+
 * **Database Optimization:** Migrating from file-based databases to production-grade PostgreSQL with vector extensions.
+
 * **Privacy-First Design:** Architecting software where data privacy is guaranteed by infrastructure design.
 
 ---
@@ -145,7 +172,9 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 ## Business Impact
 
 * **On-Premise Compliance:** Designed for on-premise deployments where patient data remains inside the organization, helping satisfy data protection requirements.
+
 * **Zero API Costs:** No recurring API fees for external model calls.
+
 * **Branded Solution:** Custom white-labeled experience that builds trust with patients and doctors.
 
 ---
