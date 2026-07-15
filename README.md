@@ -16,6 +16,7 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 ## Table of Contents
 
 * [Tech Stack](#tech-stack)
+* [About MedGemma 4B](#about-medgemma-4b)
 * [Why LocalCare?](#why-localcare)
 * [System Architecture](#system-architecture)
 * [Case Study: Developing LocalCare](#case-study-developing-localcare)
@@ -47,6 +48,24 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 * **Database & Vector Search:** PostgreSQL, pgvector extension
 
 * **Deployment:** Docker, Docker Compose
+
+---
+
+## About MedGemma 4B
+
+LocalCare is powered by **[MedGemma 4B IT](https://huggingface.co/google/medgemma-4b-it)**, a specialized medical multimodal AI model developed by Google (released in 2025). 
+
+### Key Characteristics
+* **Architecture:** Built on Google's Gemma 3 architecture with 4 billion parameters.
+* **Multimodal Input:** Integrates a SigLIP vision-language encoder pre-trained on diverse de-identified medical imaging data (including chest X-rays, dermatology, ophthalmology fundus, and histopathology slides).
+* **Clinical Tasks:** Optimized for medical image description, clinical QA, and clinical report summarization.
+
+### Benchmark Performance
+MedGemma 4B shows strong baseline performance on healthcare datasets:
+* **MIMIC CXR** (Chest X-ray macro F1 for top 5 conditions): **88.9** (vs. Gemma 3 4B: 81.2)
+* **SLAKE** (Radiology Visual QA - Tokenized F1): **72.3** (vs. Gemma 3 4B: 40.2)
+* **DermMCQA** (Teledermatology MCQ Accuracy): **71.8** (vs. Gemma 3 4B: 52.5)
+* **PathMCQA** (Histopathology MCQ Accuracy): **69.8** (vs. Gemma 3 4B: 37.1)
 
 ---
 
