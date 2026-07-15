@@ -313,4 +313,5 @@ cypress/screenshots
 .cptr
 
 # Evaluation results
-results/
+results/*
+!results/evaluation_results.json

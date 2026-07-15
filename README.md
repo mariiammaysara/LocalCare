@@ -1,12 +1,9 @@
 <div align="center">
   <h1>LocalCare</h1>
   <p><strong>Private Local Healthcare AI Assistant</strong></p>
-  <br />
   <!-- Drop your screenshot at docs/assets/screenshot.png -->
-  <img src="docs/assets/result.png" width="720" alt="LocalCare Screenshot" />
+  <img src="docs/assets/result.png" width="600" style="display: block; margin: 20px auto; max-width: 100%; border-radius: 8px;" alt="LocalCare Screenshot" />
 </div>
-
-<br />
 
 LocalCare is a privacy-first, self-hosted healthcare AI assistant built by transforming [Open WebUI](https://github.com/open-webui/open-webui) into a production-ready platform with local LLM inference, Retrieval-Augmented Generation (RAG), PostgreSQL vector search, and Docker-based deployment.
 
@@ -30,6 +27,7 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
   * [What I Learned](#what-i-learned)
   * [Business Impact](#business-impact)
 * [Limitations \& Known Constraints](#limitations--known-constraints)
+* [Local Evaluation Results](#local-evaluation-results)
 * [Getting Started](#getting-started)
   * [Pathway A: For Users (Production Stack)](#pathway-a-for-users-running-the-production-stack)
   * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
@@ -228,6 +226,41 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 
 ---
 
+## Local Evaluation Results
+
+The raw data for these tests is stored in [results/evaluation_results.json](results/evaluation_results.json).
+
+### Multi-Turn Degradation Test
+
+Across 3 threads (4 turns each), response length and coherence remained stable through the final turn — no degradation pattern observed.
+
+| Thread | Turn | Latency (ms) | Response Length (chars) |
+| :--- | :---: | :---: | :---: |
+| Thread 1 (Headache) | 1 | 27,121 ms | 3,139 |
+| Thread 1 (Headache) | 2 | 19,982 ms | 3,406 |
+| Thread 1 (Headache) | 3 | 19,693 ms | 3,507 |
+| Thread 1 (Headache) | 4 | 16,560 ms | 2,954 |
+| Thread 2 (Fever) | 1 | 7,279 ms | 728 |
+| Thread 2 (Fever) | 2 | 20,466 ms | 3,376 |
+| Thread 2 (Fever) | 3 | 14,182 ms | 2,221 |
+| Thread 2 (Fever) | 4 | 14,919 ms | 2,329 |
+| Thread 3 (Insomnia) | 1 | 8,885 ms | 1,003 |
+| Thread 3 (Insomnia) | 2 | 18,214 ms | 3,371 |
+| Thread 3 (Insomnia) | 3 | 12,600 ms | 1,773 |
+| Thread 3 (Insomnia) | 4 | 22,789 ms | 4,195 |
+
+### Arabic vs English Refusal Rate
+
+| Language | Questions Tested | Refusals |
+| :--- | :---: | :---: |
+| EN | 12 | 0 |
+| AR | 12 | 0 |
+
+> [!WARNING]
+> **Arabic Medical Terminology Note:** While the refusal rate was 0/12 in both languages, manual review of Arabic responses surfaced a translation ambiguity — the term "تشنجات" (which can mean both "muscle cramps" and "seizures") caused the model to answer about seizures/epilepsy when the intended question was about muscle cramps. This is not a refusal, but a clinically significant sense-disambiguation error. Arabic responses should be verified carefully, especially for medical terms with multiple senses.
+
+---
+
 ## Getting Started
 
 Follow the pathway below that fits your requirements.
@@ -363,4 +396,10 @@ Contributions are welcome! If you want to improve LocalCare, please follow these
 **Code:** MIT — [LocalCare codebase](https://github.com/mariiammaysara/LocalCare)
 
 **Model:** [google/medgemma-4b-it](https://huggingface.co/google/medgemma-4b-it) — governed by Google's HAI-DEF terms of use, not this repo's MIT license.
+
+---
+
+<div align="center">
+  © <a href="http://mariammaysara.com">Mariam Maysara</a>
+</div>
 
