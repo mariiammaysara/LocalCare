@@ -1,267 +1,282 @@
-# Open WebUI 👋
+<div align="center">
+  <h1>LocalCare</h1>
+  <p><strong>Private Local Healthcare AI Assistant</strong></p>
+  <img src="/branding/logo.svg" width="120" alt="LocalCare Logo" />
+</div>
 
-![GitHub stars](https://img.shields.io/github/stars/open-webui/open-webui?style=social)
-![GitHub forks](https://img.shields.io/github/forks/open-webui/open-webui?style=social)
-![GitHub watchers](https://img.shields.io/github/watchers/open-webui/open-webui?style=social)
-![GitHub repo size](https://img.shields.io/github/repo-size/open-webui/open-webui)
-![GitHub language count](https://img.shields.io/github/languages/count/open-webui/open-webui)
-![GitHub top language](https://img.shields.io/github/languages/top/open-webui/open-webui)
-![GitHub last commit](https://img.shields.io/github/last-commit/open-webui/open-webui?color=red)
-[![Discord](https://img.shields.io/badge/Discord-Open_WebUI-blue?logo=discord&logoColor=white)](https://discord.gg/5rJgQTnV4s)
-[![](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/open-webui)
+<br />
 
-![Open WebUI Banner](./banner.png)
-
-**Open WebUI is an [extensible](https://docs.openwebui.com/features/extensibility/plugin), feature-rich, and user-friendly self-hosted AI platform designed to operate entirely offline.** It supports various LLM runners like **Ollama** and **OpenAI-compatible APIs**, with **built-in inference engine** for RAG, making it a **powerful AI deployment solution**.
-
-Passionate about open-source AI? [Join our team →](https://careers.openwebui.com/)
-
-![Open WebUI Demo](./demo.png)
-
-> [!TIP]  
-> **Looking for an [Enterprise Plan](https://docs.openwebui.com/enterprise)?** – **[Speak with Our Sales Team Today!](https://docs.openwebui.com/enterprise)**
->
-> Get **enhanced capabilities**, including **custom theming and branding**, **Service Level Agreement (SLA) support**, **Long-Term Support (LTS) versions**, and **more!**
-
-For more information, be sure to check out our [Open WebUI Documentation](https://docs.openwebui.com/).
-
-## Key Features of Open WebUI ⭐
-
-- 🚀 **Effortless Setup**: Install seamlessly via pip, uv, Docker, or Kubernetes (kubectl, kustomize, or helm), with `:ollama` and `:cuda` tagged images available for container deployments.
-
-- 🤝 **Broad Model & API Integration**: Connect any OpenAI-compatible API alongside local Ollama models. Point the API URL at **LMStudio, GroqCloud, Mistral, OpenRouter, vLLM, and more** to mix and match providers freely.
-
-- 🔐 **Granular RBAC & User Groups**: Administrators define detailed roles, groups, and permissions, giving each user exactly the access they need. Secure by default, with tailored experiences per group.
-
-- 🧩 **Plugin Support**: Extend Open WebUI with **Filters**, **Actions**, **Pipes**, **Tools**, and **Skills**. Connect external services through **MCP**, **MCPO**, and **OpenAPI tool servers**. Build custom integrations, rate limits, approval flows, data connections, and more.
-
-- 🤖 **Models & Agents**: Wrap any base model with custom instructions, tools, and knowledge to build specialized agents. Supports dynamic variables, per-user/group access control, and community preset imports via [Open WebUI Community](https://openwebui.com/).
-
-- 📝 **Notes**: A dedicated workspace for content outside conversations. Draft with a rich editor, use AI to rewrite selected text, and attach notes to any chat for full-context injection.
-
-- 📢 **Channels**: Real-time shared spaces where your team and AI models collaborate in one timeline. Tag models to draft or critique, with threads, reactions, pins, and access control.
-
-- 🧠 **Persistent Memory**: The AI remembers facts about you across conversations, carrying context from one chat to the next.
-
-- ✅ **Live Workflow & Message Flow**: Watch the AI build and work through checklists in real time. Queue messages while the AI is still responding; they send automatically when it's ready.
-
-- 📅 **Calendar & AI Scheduling**: Built-in personal and shared calendars with month/week/day views, recurring events, color coding, attendees, and reminders. Models manage your schedule conversationally through native function calling.
-
-- ⏱️ **Automations**: Schedule prompts to run on recurring schedules, with runs surfaced on your calendar and each completed run linking back to the chat it produced.
-
-- 📱 **Responsive Design & PWA**: Seamless experience across desktop, laptop, and mobile, with a Progressive Web App for native app-like feel and offline access on localhost.
-
-- ✒️🔢 **Full Markdown and LaTeX Support**: Comprehensive Markdown and LaTeX capabilities for enriched interaction.
-
-- 🎤📹 **Hands-Free Voice/Video Call**: Integrated voice and video calls with multiple Speech-to-Text providers (Local Whisper, OpenAI, Deepgram, Azure) and Text-to-Speech engines (Azure, ElevenLabs, OpenAI, Transformers, WebAPI).
-
-- 💾 **Persistent Artifact Storage**: Built-in key-value storage API for artifacts, enabling journals, trackers, leaderboards, and collaborative tools with personal and shared data scopes.
-
-- 📚 **Local RAG Integration**: Retrieval Augmented Generation backed by 9 vector databases and multiple content-extraction engines (Tika, Docling, Document Intelligence, Mistral OCR, PaddleOCR-vl, external loaders). Supports hybrid search (BM25 + vector) with reranking and full-context mode. Load documents into chat or pull them from your library with the `#` command.
-
-- 🔍 **Web Search for RAG**: Search the web through dozens of providers including `SearXNG`, `Google PSE`, `Brave Search`, `Kagi`, `Mojeek`, `Tavily`, `Perplexity`, `Firecrawl`, `serpstack`, `serper`, `Serply`, `DuckDuckGo`, `SearchApi`, `SerpApi`, `Bing`, `Jina`, `Exa`, `Sougou`, `Azure AI Search`, and `Ollama Cloud`, injecting results directly into the conversation.
-
-- 🌐 **Web Browsing Capability**: Pull websites into chat with the `#` command followed by a URL, or let the model fetch them on its own when needed.
-
-- 🎨 **Image Generation & Editing**: Create and edit images with multiple engines including OpenAI DALL·E, Gemini, ComfyUI (local), and AUTOMATIC1111 (local), supporting both generation and prompt-based editing.
-
-- ⚙️ **Multi-Model Conversations**: Engage several models at once, harnessing their individual strengths in parallel for the best possible responses.
-
-- 📊 **Usage Analytics & Model Evaluation**: Admin dashboards track message volume, token consumption, and cost across users and models. Evaluate models with a built-in arena, A/B testing, and ELO-based leaderboards.
-
-- 🗄️ **Flexible Database & Storage**: Choose SQLite (with optional encryption) or PostgreSQL, and store files locally or on S3, Google Cloud Storage, or Azure Blob Storage.
-
-- 🧬 **Advanced Vector Database Support**: Pick from 9 vector databases: ChromaDB, PGVector, Qdrant, Milvus, Elasticsearch, OpenSearch, Pinecone, S3Vector, and Oracle 23ai.
-
-- 🪪 **Enterprise Authentication & Provisioning**: Full LDAP/Active Directory integration, SSO via trusted headers and OAuth providers, and SCIM 2.0 automated provisioning for identity providers like Okta, Azure AD, and Google Workspace.
-
-- ☁️ **Cloud-Native File Integration**: Native Google Drive and OneDrive/SharePoint file picking for seamless document import from enterprise cloud storage.
-
-- 🔭 **Production Observability**: Built-in OpenTelemetry support for traces, metrics, and logs, plugging into your existing monitoring stack.
-
-- ⚖️ **Horizontal Scalability**: Redis-backed session management and WebSocket support for multi-worker, multi-node deployments behind load balancers.
-
-- 🌐🌍 **Multilingual Support**: Use Open WebUI in your preferred language with i18n support. We're actively seeking contributors to expand language coverage!
-
-- 🌟 **Continuous Updates**: We're committed to improving Open WebUI with regular updates, fixes, and new features.
-
-- 🛡️ **Transparent Security Process**: Security reports are triaged, fixed, and published as open advisories through a documented responsible-disclosure process. See our [Security Policy](https://github.com/open-webui/open-webui/security).
-
-Want to learn more about Open WebUI's features? Check out our [Open WebUI documentation](https://docs.openwebui.com/features) for a comprehensive overview!
-
-## The Open WebUI Ecosystem 🌐
-
-Open WebUI is the core, surrounded by companion apps and infrastructure that extend what your AI can do, where it can reach, and how you run it:
-
-- ⚡ **Open Terminal** ([open-webui/open-terminal](https://github.com/open-webui/open-terminal)): A self-hosted computing environment that plugs into Open WebUI, giving the AI a place to write code, run it, read output, fix errors, and iterate inside the chat.
-
-- 🔒 **Terminals** · Enterprise ([open-webui/terminals](https://github.com/open-webui/terminals)): Per-user isolated containers with separate credentials, resource limits, and network rules. Automatic lifecycle management on Docker or Kubernetes.
-
-- 💻 **cptr** ([open-webui/computer](https://github.com/open-webui/computer)): A standalone, mobile-first computer and coding agent that runs on the machine you own. Files, terminal, and git in a browser tab, reachable from your phone. Connect it into Open WebUI as a model, or reach it from Telegram, WhatsApp, and more.
-
-- 🔄 **oikb** ([open-webui/oikb](https://github.com/open-webui/oikb)): Feed your Knowledge Bases from 45+ sources (GitHub, Confluence, ServiceNow, Salesforce, Jira, Slack, SharePoint, Notion, and more), keeping the tools your team already uses continuously in sync.
-
-- 🖥️ **Native Desktop App** ([open-webui/desktop](https://github.com/open-webui/desktop)): Run Open WebUI as a native app on macOS, Windows, and Linux. System-wide Spotlight chat bar with screenshot capture, push-to-talk voice, and optional fully-local inference via a built-in llama.cpp engine.
-
-Want to learn more? Check out our [Open WebUI documentation](https://docs.openwebui.com) for more details!
+LocalCare is a privacy-first, self-hosted healthcare AI assistant built by transforming [Open WebUI](https://github.com/open-webui/open-webui) into a production-ready platform with local LLM inference, Retrieval-Augmented Generation (RAG), PostgreSQL vector search, and Docker-based deployment.
 
 ---
 
-We are incredibly grateful for the generous support of our sponsors. Their contributions help us to maintain and improve our project, ensuring we can continue to deliver quality work to our community. Thank you!
+## Table of Contents
 
-## How to Install 🚀
-
-### Installation via Python pip 🐍
-
-Open WebUI can be installed using pip, the Python package installer. Before proceeding, ensure you're using **Python 3.11** to avoid compatibility issues.
-
-1. **Install Open WebUI**:
-   Open your terminal and run the following command to install Open WebUI:
-
-   ```bash
-   pip install open-webui
-   ```
-
-2. **Running Open WebUI**:
-   After installation, you can start Open WebUI by executing:
-
-   ```bash
-   open-webui serve
-   ```
-
-This will start the Open WebUI server, which you can access at [http://localhost:8080](http://localhost:8080)
-
-### Quick Start with Docker 🐳
-
-> [!NOTE]  
-> Please note that for certain Docker environments, additional configurations might be needed. If you encounter any connection issues, our detailed guide on [Open WebUI Documentation](https://docs.openwebui.com/) is ready to assist you.
-
-> [!WARNING]
-> When using Docker to install Open WebUI, make sure to include the `-v open-webui:/app/backend/data` in your Docker command. This step is crucial as it ensures your database is properly mounted and prevents any loss of data.
-
-> [!TIP]  
-> If you wish to utilize Open WebUI with Ollama included or CUDA acceleration, we recommend utilizing our official images tagged with either `:cuda` or `:ollama`. To enable CUDA, you must install the [Nvidia CUDA container toolkit](https://docs.nvidia.com/dgx/nvidia-container-runtime-upgrade/) on your Linux/WSL system.
-
-### Installation with Default Configuration
-
-- **If Ollama is on your computer**, use this command:
-
-  ```bash
-  docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main
-  ```
-
-- **If Ollama is on a Different Server**, use this command:
-
-  To connect to Ollama on another server, change the `OLLAMA_BASE_URL` to the server's URL:
-
-  ```bash
-  docker run -d -p 3000:8080 -e OLLAMA_BASE_URL=https://example.com -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main
-  ```
-
-- **To run Open WebUI with Nvidia GPU support**, use this command:
-
-  ```bash
-  docker run -d -p 3000:8080 --gpus all --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:cuda
-  ```
-
-### Installation for OpenAI API Usage Only
-
-- **If you're only using OpenAI API**, use this command:
-
-  ```bash
-  docker run -d -p 3000:8080 -e OPENAI_API_KEY=your_secret_key -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main
-  ```
-
-### Installing Open WebUI with Bundled Ollama Support
-
-This installation method uses a single container image that bundles Open WebUI with Ollama, allowing for a streamlined setup via a single command. Choose the appropriate command based on your hardware setup:
-
-- **With GPU Support**:
-  Utilize GPU resources by running the following command:
-
-  ```bash
-  docker run -d -p 3000:8080 --gpus=all -v ollama:/root/.ollama -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:ollama
-  ```
-
-- **For CPU Only**:
-  If you're not using a GPU, use this command instead:
-
-  ```bash
-  docker run -d -p 3000:8080 -v ollama:/root/.ollama -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:ollama
-  ```
-
-Both commands facilitate a built-in, hassle-free installation of both Open WebUI and Ollama, ensuring that you can get everything up and running swiftly.
-
-After installation, you can access Open WebUI at [http://localhost:3000](http://localhost:3000). Enjoy! 😄
-
-### Other Installation Methods
-
-We offer various installation alternatives, including non-Docker native installation methods, Docker Compose, Kustomize, and Helm. Visit our [Open WebUI Documentation](https://docs.openwebui.com/getting-started/) or join our [Discord community](https://discord.gg/5rJgQTnV4s) for comprehensive guidance.
-
-### Troubleshooting
-
-Encountering connection issues? Our [Open WebUI Documentation](https://docs.openwebui.com/troubleshooting/) has got you covered. For further assistance and to join our vibrant community, visit the [Open WebUI Discord](https://discord.gg/5rJgQTnV4s).
-
-#### Open WebUI: Server Connection Error
-
-If you're experiencing connection issues, it’s often due to the WebUI docker container not being able to reach the Ollama server at 127.0.0.1:11434 (host.docker.internal:11434) inside the container . Use the `--network=host` flag in your docker command to resolve this. Note that the port changes from 3000 to 8080, resulting in the link: `http://localhost:8080`.
-
-**Example Docker Command**:
-
-```bash
-docker run -d --network=host -v open-webui:/app/backend/data -e OLLAMA_BASE_URL=http://127.0.0.1:11434 --name open-webui --restart always ghcr.io/open-webui/open-webui:main
-```
-
-### Keeping Your Docker Installation Up-to-Date
-
-Check our Updating Guide available in our [Open WebUI Documentation](https://docs.openwebui.com/getting-started/updating).
-
-### Using the Dev Branch 🌙
-
-> [!WARNING]
-> The `:dev` branch contains the latest unstable features and changes. Use it at your own risk as it may have bugs or incomplete features.
-
-If you want to try out the latest bleeding-edge features and are okay with occasional instability, you can use the `:dev` tag like this:
-
-```bash
-docker run -d -p 3000:8080 -v open-webui:/app/backend/data --name open-webui --add-host=host.docker.internal:host-gateway --restart always ghcr.io/open-webui/open-webui:dev
-```
-
-### Offline Mode
-
-If you are running Open WebUI in an offline environment, you can set the `HF_HUB_OFFLINE` environment variable to `1` to prevent attempts to download models from the internet.
-
-```bash
-export HF_HUB_OFFLINE=1
-```
-
-## What's Next? 🌟
-
-Discover upcoming features on our roadmap in the [Open WebUI Documentation](https://docs.openwebui.com/roadmap/).
-
-## License 📜
-
-This project contains code under multiple licenses. The current codebase includes components licensed under the Open WebUI License with an additional requirement to preserve the "Open WebUI" branding, as well as prior contributions under their respective original licenses. For a detailed record of license changes and the applicable terms for each section of the code, please refer to [LICENSE_HISTORY](./LICENSE_HISTORY). For complete and updated licensing details, please see the [LICENSE](./LICENSE) and [LICENSE_HISTORY](./LICENSE_HISTORY) files.
-
-## Support 💬
-
-If you have any questions, suggestions, or need assistance, please open an issue or join our
-[Open WebUI Discord community](https://discord.gg/5rJgQTnV4s) to connect with us! 🤝
-
-## Security 🛡️
-
-If you believe you've found a security vulnerability, or something that shouldn't be disclosed publicly, please [reach out confidentially through our responsible disclosure program on GitHub](https://github.com/open-webui/open-webui/security). We accept reports only through GitHub, not through any other platform. Thank you for helping us keep Open WebUI secure!
-
-## Star History
-
-<a href="https://star-history.com/#open-webui/open-webui&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=open-webui/open-webui&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=open-webui/open-webui&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=open-webui/open-webui&type=Date" />
-  </picture>
-</a>
+* [Tech Stack](#tech-stack)
+* [Why LocalCare?](#why-localcare)
+* [System Architecture](#system-architecture)
+* [Case Study: Developing LocalCare](#case-study-developing-localcare)
+  * [The Problem](#the-problem)
+  * [The Solution](#the-solution)
+  * [My Contributions](#my-contributions)
+  * [Engineering Highlights](#engineering-highlights)
+  * [Key Features](#key-features)
+  * [What I Learned](#what-i-learned)
+  * [Business Impact](#business-impact)
+  * [Screenshots](#screenshots)
+* [Getting Started](#getting-started)
+  * [Pathway A: For Users (Production Stack)](#pathway-a-for-users-running-the-production-stack)
+  * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
+* [Contributing](#contributing)
+* [License](#license)
+* [Acknowledgments](#acknowledgments)
+* [Contact](#contact)
 
 ---
 
-Created by [Timothy Jaeryang Baek](https://github.com/tjbck) - Let's make Open WebUI even more amazing together! 💪
+## Tech Stack
+
+* **Frontend:** Svelte, Tailwind CSS v4
+* **Backend:** FastAPI, Python
+* **Inference Engine:** Ollama (running medgemma)
+* **Database & Vector Search:** PostgreSQL, pgvector extension
+* **Deployment:** Docker, Docker Compose
+
+---
+
+## Why LocalCare?
+
+| Requirement | Cloud AI | LocalCare |
+| :--- | :--- | :--- |
+| **Network Connection** | Required | ✅ Offline |
+| **Data Privacy** | Data leaves the organization | ✅ 100% On-Premise |
+| **Running Costs** | Monthly API usage fees | ✅ Zero ongoing costs |
+| **Custom Branding** | Limited / Paid | ✅ Fully customizable |
+| **Local RAG Search** | Requires third-party cloud | ✅ Built-in local search |
+
+---
+
+## System Architecture
+
+The following diagram illustrates the offline request processing pipeline of LocalCare:
+
+```mermaid
+graph TD
+    User([User Request]) --> UI[LocalCare UI]
+    UI --> Backend[LocalCare Backend]
+    Backend --> RAG{Local RAG Enabled?}
+    RAG -- Yes --> Embed[Generate Embedding using sentence-transformers/all-MiniLM-L6-v2]
+    Embed --> VectorDB[(PostgreSQL + pgvector)]
+    VectorDB --> Context[Retrieve Context Documents]
+    Context --> SystemPrompt[Combine Query + Context + System Prompt]
+    RAG -- No --> SystemPrompt
+    SystemPrompt --> Ollama[Local Ollama Server]
+    Ollama --> MedGemma[medgemma Model]
+    MedGemma --> Response[Local Response Generation]
+    Response --> UI
+```
+
+---
+
+# Case Study: Developing LocalCare
+
+## The Problem
+Healthcare organizations increasingly want to use AI for clinical assistance. However, they face key challenges:
+1. **Data Privacy:** Cloud-hosted models send sensitive patient data to external servers, making regulatory compliance (such as HIPAA and GDPR) more challenging.
+2. **Infrastructure Costs:** Paying for monthly cloud API usage is expensive at scale.
+3. **Lack of Specialization:** Standard AI interfaces lack medical branding and optimized layouts for healthcare workers during long shifts.
+
+---
+
+## The Solution
+I built LocalCare by transforming Open WebUI into a fully branded offline healthcare assistant:
+* **Local Inference:** Integrated the medgemma model via Ollama for offline processing.
+* **Medical Theme:** Customized the interface with a dark background (#0a0b0f) to reduce eye strain, and a modern medical violet accent (#7c6af7).
+* **Vector Database:** Configured PostgreSQL with the pgvector extension to replace SQLite, enabling fast local document search (Local RAG).
+
+---
+
+## My Contributions
+
+* **Database Migration:** Replaced the default SQLite database backend with PostgreSQL and pgvector for scalable production use.
+* **Inference Pipeline:** Integrated the specialized medgemma model through local Ollama servers.
+* **RAG Implementation:** Engineered a fully local Retrieval-Augmented Generation (RAG) pipeline using local text embeddings.
+* **UI Rebranding:** Redesigned the user interface with medical-focused dark theme branding and colors.
+* **Deployment Infrastructure:** Engineered the multi-container Docker Compose setup for simple on-premise installation.
+* **Application Customization:** Customized default prompts, model name aliasing, logos, and favicons.
+
+---
+
+## Engineering Highlights
+
+* **White-Label Customization:** Adapted Open WebUI into a fully white-labeled healthcare platform.
+* **Scalable Vector Search:** Replaced SQLite with PostgreSQL and pgvector for scalable local vector search.
+* **Offline Inference Integration:** Integrated MedGemma through Ollama for fully offline inference.
+* **Local RAG Pipeline:** Engineered a fully local Retrieval-Augmented Generation (RAG) pipeline using sentence-transformers/all-MiniLM-L6-v2 embeddings and PostgreSQL + pgvector.
+* **Model Routing and Prompts:** Configured custom system prompts and model routing optimized for healthcare use.
+* **On-Premise Deployment:** Created a Docker-based deployment for reproducible on-premise installations.
+* **Theme Redesign:** Engineered the UI with a medical-focused dark theme and branding.
+
+---
+
+## Key Features
+
+* ✅ **Offline LLM Inference:** Run queries without internet connectivity.
+* ✅ **Medical Information Assistant:** Access domain-specific medical advice powered by medgemma.
+* ✅ **Local Document Search (RAG):** Upload and search medical documents locally.
+* ✅ **Healthcare-Focused UI:** Dark theme designed for hospital environments.
+* ✅ **White-Label Branding:** Completely customizable logo, favicon, and app name.
+* ✅ **Docker Deployment:** Single-command setup for the entire stack.
+* ✅ **PostgreSQL Vector Database:** Robust storage and retrieval of semantic embeddings.
+* ✅ **Custom System Prompts:** Default safety checks and medical disclaimers built-in.
+
+---
+
+## What I Learned
+
+* **White-Labeling Large Projects:** Extending large open-source codebases while maintaining compatibility with upstream repositories.
+* **Local AI Infrastructure:** Running offline LLM servers and vector databases on local hardware.
+* **Database Optimization:** Migrating from file-based databases to production-grade PostgreSQL with vector extensions.
+* **Privacy-First Design:** Architecting software where data privacy is guaranteed by infrastructure design.
+
+---
+
+## Business Impact
+
+* **On-Premise Compliance:** Designed for on-premise deployments where patient data remains inside the organization, helping satisfy data protection requirements.
+* **Zero API Costs:** No recurring API fees for external model calls.
+* **Branded Solution:** Custom white-labeled experience that builds trust with patients and doctors.
+
+---
+
+## Screenshots
+
+### Chat Interface
+![LocalCare Chat Interface](/branding/screenshot.png)
+
+---
+
+## Getting Started
+
+Follow the pathway below that fits your requirements.
+
+### Pathway A: For Users (Running the Production Stack)
+
+If you want to run the platform as a complete, pre-configured product:
+
+1. **Clone the Repository:**
+   ```bash
+   git clone https://github.com/yourusername/LocalCare.git
+   cd LocalCare
+   ```
+
+2. **Configure Environment Variables:**
+   Copy the example configuration file:
+   ```bash
+   cp .env.example .env
+   ```
+   Open the `.env` file and adjust settings such as `POSTGRES_PASSWORD` and `WEBUI_SECRET_KEY`.
+
+3. **Launch the Container Stack:**
+   Ensure you have Docker and Docker Compose installed, then run:
+   ```bash
+   docker compose up -d --build
+   ```
+   The application will be served at `http://localhost:8080`.
+
+---
+
+### Pathway B: For AI Engineers (Building & Developing)
+
+If you are an engineer and want to modify, customize, or build on top of LocalCare:
+
+#### Prerequisites
+* Node.js (v18 or higher)
+* Python 3.11
+* Ollama installed locally
+
+#### Step 1: Clone the Repository
+```bash
+git clone https://github.com/yourusername/LocalCare.git
+cd LocalCare/localcare
+```
+
+#### Step 2: Set Up Ollama Models
+Ensure the required model is pulled locally:
+```bash
+ollama pull medgemma:latest
+```
+
+#### Step 3: Run the Backend Services
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+2. Create and activate a Python virtual environment:
+   ```bash
+   python -m venv venv
+   # On Windows:
+   .\venv\Scripts\Activate.ps1
+   # On macOS/Linux:
+   source venv/bin/activate
+   ```
+3. Install the dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Set the secret key environment variable:
+   ```bash
+   # On Windows (PowerShell):
+   $env:WEBUI_SECRET_KEY="localcare_secure_secret_key"
+   
+   # On macOS/Linux (or Bash):
+   export WEBUI_SECRET_KEY="localcare_secure_secret_key"
+   ```
+5. Start the backend:
+   ```bash
+   # On Windows:
+   .\start_windows.bat
+   # On macOS/Linux:
+   bash start.sh
+   ```
+
+#### Step 4: Run the Frontend SvelteKit Server
+1. Open a new terminal window in the `localcare` root directory.
+2. Install Node dependencies:
+   ```bash
+   npm install
+   ```
+3. Launch the development server:
+   ```bash
+   npm run dev
+   ```
+   The development frontend will run at `http://localhost:5173`, proxying backend requests to port `8080`.
+
+---
+
+## Contributing
+
+Contributions are welcome! If you want to improve LocalCare, please follow these steps:
+1. Fork the repository.
+2. Create a new branch (`git checkout -b feature/your-feature`).
+3. Make your changes and commit them cleanly.
+4. Push to your branch (`git push origin feature/your-feature`).
+5. Open a Pull Request.
+
+---
+
+## License
+
+This project is licensed under the MIT License. You are free to use, modify, and distribute this software for personal or commercial applications.
+
+---
+
+## Acknowledgments
+
+LocalCare is built on top of the [Open WebUI](https://github.com/open-webui/open-webui) open-source project and extends it with healthcare-focused branding, offline AI infrastructure, local RAG capabilities, and production-oriented deployment.
+
+## Contact
+
+<div align="center">
+  <p>Implemented by <a href="https://github.com/mariammaysara">Mariam Maysara</a></p>
+</div>
