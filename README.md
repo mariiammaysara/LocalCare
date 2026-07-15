@@ -83,22 +83,11 @@ MedGemma 4B shows strong baseline performance on healthcare datasets:
 
 ## System Architecture
 
-The following diagram illustrates the offline request processing pipeline of LocalCare:
-
 ```mermaid
-graph TD
-    User([User Request]) --> UI[LocalCare UI]
-    UI --> Backend[LocalCare Backend]
-    Backend --> RAG{Local RAG Enabled?}
-    RAG -- Yes --> Embed[Generate Embedding using sentence-transformers/all-MiniLM-L6-v2]
-    Embed --> VectorDB[(PostgreSQL + pgvector)]
-    VectorDB --> Context[Retrieve Context Documents]
-    Context --> SystemPrompt[Combine Query + Context + System Prompt]
-    RAG -- No --> SystemPrompt
-    SystemPrompt --> Ollama[Local Ollama Server]
-    Ollama --> MedGemma[medgemma Model]
-    MedGemma --> Response[Local Response Generation]
-    Response --> UI
+graph LR
+    UI[LocalCare UI Svelte] <--> Backend[FastAPI Backend]
+    Backend <--> VectorDB[(PostgreSQL + pgvector)]
+    Backend <--> Ollama[Ollama + MedGemma]
 ```
 
 ---
