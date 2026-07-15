@@ -1,7 +1,9 @@
 <div align="center">
   <h1>LocalCare</h1>
   <p><strong>Private Local Healthcare AI Assistant</strong></p>
-  <img src="/branding/demo.gif" width="720" alt="LocalCare Demo" />
+  <br />
+  <!-- Drop your screenshot at docs/assets/screenshot.png -->
+  <img src="docs/assets/screenshot.png" width="720" alt="LocalCare Screenshot" />
 </div>
 
 <br />
