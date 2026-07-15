@@ -1,0 +1,51 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: localcare-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-localcare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localcare_password}
+      POSTGRES_DB: ${POSTGRES_DB:-localcare}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-localcare} -d ${POSTGRES_DB:-localcare}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: localcare-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  localcare:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: localcare-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - DATABASE_URL=postgresql+psycopg://${POSTGRES_USER:-localcare}:${POSTGRES_PASSWORD:-localcare_password}@db:5432/${POSTGRES_DB:-localcare}
+      - VECTOR_DB=pgvector
+      - PGVECTOR_DB_URL=postgresql+psycopg://${POSTGRES_USER:-localcare}:${POSTGRES_PASSWORD:-localcare_password}@db:5432/${POSTGRES_DB:-localcare}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY}
+      - WEBUI_NAME=LocalCare
+      - DEFAULT_MODELS=medgemma
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  ollama_data:
