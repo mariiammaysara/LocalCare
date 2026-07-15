@@ -2760,11 +2760,22 @@ async def process_chat_payload(request, form_data, user, metadata, model):
             # (e.g. pipe functions) can access all tools including MCP and builtins.
             metadata['tools'] = tools_dict
 
-            # LocalCare guard: never inject tools into the Ollama payload for models
-            # that have explicitly disabled builtin_tools capability (e.g. medgemma).
-            # MedGemma does not support Ollama's tools API and returns an error/refusal
-            # when a tools array is present in the request, regardless of the source
-            # (builtin, user-selected, or filter inlet).
+            # LocalCare guard — DO NOT REMOVE without understanding this:
+            #
+            # Root cause of the intermittent "inappropriate words" refusal:
+            #   Open WebUI saves any tools injected by filter functions into
+            #   `inlet_filter_tools` (see line ~2507) and carries them over
+            #   into EVERY subsequent request in the same session.  When
+            #   `form_data['tools']` is set, Ollama forwards the tools array
+            #   to the model.  MedGemma does not implement Ollama's tool-call
+            #   protocol and responds with a polite refusal instead of an
+            #   answer — this was the "inappropriate words" message users saw.
+            #
+            # The fix: gate all form_data['tools'] injection (from builtins,
+            #   user-selected tool_ids, AND inlet_filter_tools carry-overs) on
+            #   the model's `capabilities.builtin_tools` flag.  MedGemma has
+            #   this set to False in utils/models.py.  Other models that DO
+            #   support function calling are unaffected (default=True).
             _model_supports_tools = (
                 model.get('info', {}).get('meta', {}).get('capabilities') or {}
             ).get('builtin_tools', True)
