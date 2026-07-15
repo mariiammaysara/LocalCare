@@ -303,22 +303,12 @@ Contributions are welcome! If you want to improve LocalCare, please follow these
 
 ## License
 
-### Code License
+**Code:** MIT — [LocalCare codebase](https://github.com/mariiammaysara/LocalCare)
 
-The LocalCare codebase (this repository) is licensed under the **MIT License**. You are free to use, modify, and distribute this software for personal or commercial applications.
-
-### Model License
-
-The `medgemma:latest` model is governed separately by **Google's Health AI Developer Foundations (HAI-DEF) terms of use** and is not covered by this repository's MIT license. Model use is subject to those terms.
-
-→ [google/medgemma-4b-it on Hugging Face](https://huggingface.co/google/medgemma-4b-it)
+**Model:** [google/medgemma-4b-it](https://huggingface.co/google/medgemma-4b-it) — governed by Google's HAI-DEF terms of use, not this repo's MIT license.
 
 ---
 
 ## Mariam Maysara
 
-Built on top of [Open WebUI](https://github.com/open-webui/open-webui) and extended with healthcare-focused branding, offline AI infrastructure, local RAG capabilities, and production-oriented deployment.
-
-<div align="center">
-  <p><a href="https://github.com/mariammaysara">github.com/mariammaysara</a></p>
-</div>
+Built on [Open WebUI](https://github.com/open-webui/open-webui) · [github.com/mariammaysara](https://github.com/mariammaysara)
