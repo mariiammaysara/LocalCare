@@ -90,7 +90,7 @@ graph TD
     User([User Request]) --> UI[LocalCare UI]
     UI --> Backend[LocalCare Backend]
     Backend --> RAG{Local RAG Enabled?}
-    RAG -- Yes --> Embed[Generate Embedding using sentence-transformers/all-MiniLM-L6-v2]
+    RAG -- Yes --> Embed[Generate Embedding using nomic-embed-text via Ollama]
     Embed --> VectorDB[(PostgreSQL + pgvector)]
     VectorDB --> Context[Retrieve Context Documents]
     Context --> SystemPrompt[Combine Query + Context + System Prompt]
@@ -100,6 +100,8 @@ graph TD
     MedGemma --> Response[Local Response Generation]
     Response --> UI
 ```
+
+LocalCare uses Ollama's `nomic-embed-text` for embeddings instead of the default HuggingFace `sentence-transformers` model, keeping the entire pipeline — inference AND embeddings — fully local with no external downloads at runtime, reinforcing the offline-first design goal.
 
 ### Project Structure
 
