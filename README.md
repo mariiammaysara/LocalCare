@@ -3,7 +3,7 @@
   <p><strong>Private Local Healthcare AI Assistant</strong></p>
   <br />
   <!-- Drop your screenshot at docs/assets/screenshot.png -->
-  <img src="docs/assets/screenshot.png" width="720" alt="LocalCare Screenshot" />
+  <img src="docs/assets/result.png" width="720" alt="LocalCare Screenshot" />
 </div>
 
 <br />
