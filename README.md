@@ -1,7 +1,7 @@
 <div align="center">
   <h1>LocalCare</h1>
   <p><strong>Private Local Healthcare AI Assistant</strong></p>
-  <img src="/branding/logo.svg" width="120" alt="LocalCare Logo" />
+  <img src="/branding/demo.gif" width="800" alt="LocalCare Demo" />
 </div>
 
 <br />
@@ -22,7 +22,6 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
   * [Key Features](#key-features)
   * [What I Learned](#what-i-learned)
   * [Business Impact](#business-impact)
-  * [Demo](#demo)
 * [Getting Started](#getting-started)
   * [Pathway A: For Users (Production Stack)](#pathway-a-for-users-running-the-production-stack)
   * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
@@ -158,14 +157,6 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 
 ---
 
-## Demo
-
-<div align="center">
-  <img src="/branding/demo.gif" alt="LocalCare Demo" width="100%" />
-</div>
-
----
-
 ## Getting Started
 
 Follow the pathway below that fits your requirements.
@@ -262,29 +253,13 @@ ollama pull medgemma:latest
    ```
    The development frontend will run at `http://localhost:5173`, proxying backend requests to port `8080`.
 
-#### Known Issues & Fixes (from the freeCodeCamp Tutorial)
+#### Known Issue: MedGemma Tool-Calling Error
 
-This project was built following the [freeCodeCamp MedGemma + Ollama + Open WebUI tutorial](https://www.freecodecamp.org/news/build-healthcare-ai-assistant-medgemma-ollama-open-webui/). During development, we ran into the following issues and resolved them:
+> **Error:** `registry.ollama.ai/library/medgemma:latest does not support tools`
 
-**Issue: `start_windows.bat` fails with "The system cannot find the file specified"**
-The `.bat` script tries to generate a secret key using CMD commands that fail on modern Windows.
-> **Fix:** Set `WEBUI_SECRET_KEY` manually before running the script:
-> ```powershell
-> $env:WEBUI_SECRET_KEY="localcare_secure_secret_key"
-> .\start_windows.bat
-> ```
-> Run this from **inside the `backend/` folder**, not the repo root.
+This is a known incompatibility documented in the [freeCodeCamp MedGemma tutorial](https://www.freecodecamp.org/news/build-your-own-healthcare-ai-assistant-with-medgemma-ollama-and-open-webui/). MedGemma, like base Gemma 3, does not support Ollama's tools/function-calling API. Open WebUI enables built-in tools by default on all models, which causes every request to be rejected before the model even sees it.
 
-**Issue: `No Access-Control-Allow-Origin` CORS errors in the browser**
-When running the Vite dev server (`localhost:5173`) alongside the backend (`localhost:8080`), the browser blocks cross-origin asset requests.
-> **Fix:** Add both origins to the `CORS_ALLOW_ORIGIN` variable in your `.env` file:
-> ```ini
-> CORS_ALLOW_ORIGIN="http://localhost:5173;http://localhost:8080"
-> ```
-
-**Issue: MedGemma refuses questions with "does not support tools" error**
-Open WebUI attaches tool/function calling metadata to every request by default. MedGemma (based on Gemma 3) does not support the Ollama tools API, causing every message to be rejected before the model sees it.
-> **Fix:** In `backend/open_webui/utils/models.py`, we added a programmatic override that automatically disables `builtin_tools`, `web_search`, `code_interpreter`, and `terminal` capabilities for any model with `medgemma` in its ID. No manual Admin Panel changes required.
+**Fix applied in LocalCare (`backend/open_webui/utils/models.py`):** The `get_all_models()` function now automatically overrides capabilities for any model whose ID contains `medgemma` or `localcare`, forcing `builtin_tools`, `web_search`, `code_interpreter`, and `terminal` to `False`. This disables the tool-calling features that MedGemma cannot handle, without requiring any manual Admin Panel configuration.
 
 ---
 
