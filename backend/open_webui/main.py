@@ -76,6 +76,7 @@ from open_webui.env import (
     AUDIT_EXCLUDED_PATHS,
     AUDIT_INCLUDED_PATHS,
     AUDIT_LOG_LEVEL,
+    BASE_DIR,
     BYPASS_MODEL_ACCESS_CONTROL,
     CHANGELOG,
     DEPLOYMENT_ID,
@@ -2565,6 +2566,13 @@ async def check_db_health():
 # --- static assets & files ---
 # Serve build-time static assets (CSS, JS, images, favicon, etc.)
 app.mount('/static', StaticFiles(directory=STATIC_DIR), name='static')
+
+# LocalCare: serve /branding/ assets (logo.svg, favicon.svg) from the frontend
+# source tree so they resolve correctly in dev mode when WEBUI_BASE_URL points
+# to the backend (http://localhost:8080) rather than the SvelteKit dev server.
+_branding_dir = BASE_DIR / 'static' / 'branding'
+if _branding_dir.exists():
+    app.mount('/branding', StaticFiles(directory=_branding_dir), name='branding')
 
 
 @app.get('/cache/{path:path}')
