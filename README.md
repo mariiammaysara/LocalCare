@@ -23,6 +23,7 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
   * [The Problem](#the-problem)
   * [The Solution](#the-solution)
   * [My Contributions](#my-contributions)
+  * [Engineering Deep-Dive: Diagnosing an Intermittent Model Refusal](#engineering-deep-dive-diagnosing-an-intermittent-model-refusal)
   * [Key Features](#key-features)
   * [What I Learned](#what-i-learned)
   * [Business Impact](#business-impact)
@@ -156,6 +157,18 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 * **Deployment Infrastructure:** Engineered the multi-container Docker Compose setup for simple on-premise installation.
 
 * **Application Customization:** Customized default prompts, model name aliasing, logos, and favicons.
+
+---
+
+## Engineering Deep-Dive: Diagnosing an Intermittent Model Refusal
+
+**Symptom:** medgemma occasionally refused benign medical questions ("...contains inappropriate words") — but the same question succeeded moments later in the same conversation.
+
+**Investigation:** Direct Ollama API testing (bypassing Open WebUI entirely) showed a 0/12 refusal rate on the same questions — proving the issue was not in the model. Traced through `middleware.py` to find that `form_data['tools']` was being injected into the Ollama payload whenever `inlet_filter_tools` carried over from a prior filter/session state — even when the model's `builtin_tools` capability was explicitly set to `False`. Ollama rejects tool-bearing requests to medgemma with HTTP 400, which Open WebUI silently converted into a generic model refusal message.
+
+**Fix:** Added a capability guard in the middleware that strips `form_data['tools']` entirely for any model with `builtin_tools=False`, regardless of where the tools array originated (user selection, filter inlets, or session carryover).
+
+**Verification:** 10/10 identical requests succeeded post-fix; a controlled re-injection of the tools payload reproduced the original HTTP 400 to confirm the exact failure mode; confirmed the guard is scoped only to medgemma/LocalCare and does not affect tool-calling models.
 
 ---
 
