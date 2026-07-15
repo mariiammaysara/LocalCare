@@ -59,7 +59,10 @@
 	};
 
 	$: if (suggestionPrompts) {
-		sortedPrompts = [...(suggestionPrompts ?? [])].sort(() => Math.random() - 0.5);
+		const uniquePrompts = (suggestionPrompts ?? []).filter(
+			(prompt, index, self) => index === self.findIndex((p) => p.content === prompt.content)
+		);
+		sortedPrompts = [...uniquePrompts].sort(() => Math.random() - 0.5);
 		getFilteredPrompts(inputValue);
 	}
 </script>
