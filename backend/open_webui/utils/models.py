@@ -328,6 +328,18 @@ async def get_all_models(request, refresh: bool = False, user: UserModel = None)
         return 0
 
     for model in models:
+        model_id = model.get('id', '')
+        model_name = model.get('name', '')
+        if 'medgemma' in model_id.lower() or 'localcare' in model_id.lower() or 'localcare' in model_name.lower():
+            info = model.setdefault('info', {})
+            meta = info.setdefault('meta', {})
+            capabilities = meta.setdefault('capabilities', {})
+            capabilities['builtin_tools'] = False
+            capabilities['web_search'] = False
+            capabilities['code_interpreter'] = False
+            capabilities['terminal'] = False
+
+    for model in models:
         action_ids = [
             action_id
             for action_id in set(model.pop('action_ids', [])) | global_action_ids
