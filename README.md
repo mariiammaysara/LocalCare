@@ -27,6 +27,7 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 * [Getting Started](#getting-started)
   * [Pathway A: For Users (Production Stack)](#pathway-a-for-users-running-the-production-stack)
   * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
+* [Configuration](#configuration)
 * [Contributing](#contributing)
 * [License](#license)
 * [Acknowledgments](#acknowledgments)
@@ -166,8 +167,8 @@ If you want to run the platform as a complete, pre-configured product:
 
 1. **Clone the Repository:**
    ```bash
-   git clone https://github.com/yourusername/LocalCare.git
-   cd LocalCare
+    git clone https://github.com/mariiammaysara/LocalCare.git
+    cd LocalCare
    ```
 
 2. **Configure Environment Variables:**
@@ -197,7 +198,7 @@ If you are an engineer and want to modify, customize, or build on top of LocalCa
 
 #### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/yourusername/LocalCare.git
+git clone https://github.com/mariiammaysara/LocalCare.git
 cd LocalCare/localcare
 ```
 
@@ -251,6 +252,12 @@ ollama pull medgemma:latest
    npm run dev
    ```
    The development frontend will run at `http://localhost:5173`, proxying backend requests to port `8080`.
+
+---
+
+## Configuration
+
+All configuration variables are defined in the [.env.example](file:///c:/Users/ahmed/Desktop/LocalCare/localcare/.env.example) template file. Copy this template to create your `.env` configuration file.
 
 ---
 
