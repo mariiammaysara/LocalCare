@@ -22,6 +22,7 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
   * [Key Features](#key-features)
   * [What I Learned](#what-i-learned)
   * [Business Impact](#business-impact)
+* [Limitations \& Known Constraints](#limitations--known-constraints)
 * [Getting Started](#getting-started)
   * [Pathway A: For Users (Production Stack)](#pathway-a-for-users-running-the-production-stack)
   * [Pathway B: For AI Engineers (Development)](#pathway-b-for-ai-engineers-building--developing)
@@ -38,7 +39,7 @@ LocalCare is a privacy-first, self-hosted healthcare AI assistant built by trans
 
 * **Backend:** FastAPI, Python
 
-* **Inference Engine:** Ollama (running medgemma)
+* **Inference Engine:** Ollama + [MedGemma 4B](https://huggingface.co/google/medgemma-4b-it) (Google)
 
 * **Database & Vector Search:** PostgreSQL, pgvector extension
 
@@ -84,7 +85,7 @@ graph TD
 
 ## The Problem
 Healthcare organizations increasingly want to use AI for clinical assistance. However, they face key challenges:
-1. **Data Privacy:** Cloud-hosted models send sensitive patient data to external servers, making regulatory compliance (such as HIPAA and GDPR) more challenging.
+1. **Data Privacy:** Cloud-hosted models send sensitive patient data to external servers, making data governance and on-premise deployment requirements harder to satisfy.
 2. **Infrastructure Costs:** Paying for monthly cloud API usage is expensive at scale.
 3. **Lack of Specialization:** Standard AI interfaces lack medical branding and optimized layouts for healthcare workers during long shifts.
 
@@ -155,6 +156,18 @@ I built LocalCare by transforming Open WebUI into a fully branded offline health
 * **Zero API Costs:** No recurring API fees for external model calls.
 
 * **Branded Solution:** Custom white-labeled experience that builds trust with patients and doctors.
+
+---
+
+## Limitations & Known Constraints
+
+* **Multi-turn conversations are not part of MedGemma's evaluation scope.** The model was benchmarked primarily on single-turn tasks. Since LocalCare is a chat interface, response quality in extended conversations may not match reported benchmark results.
+
+* **Language support is English-first.** MedGemma's official evaluations were conducted primarily in English. Arabic and other language responses are experimental and have not been validated against any clinical standard.
+
+* **Outputs require independent verification.** Per Google's own model card: *"Outputs from MedGemma should be considered preliminary and require independent verification, clinical correlation, and further investigation."*
+
+* **Not a clinical decision tool.** MedGemma is not intended to directly inform clinical diagnosis, patient management, or treatment decisions. LocalCare inherits this constraint by design.
 
 ---
 
@@ -290,7 +303,15 @@ Contributions are welcome! If you want to improve LocalCare, please follow these
 
 ## License
 
-This project is licensed under the MIT License. You are free to use, modify, and distribute this software for personal or commercial applications.
+### Code License
+
+The LocalCare codebase (this repository) is licensed under the **MIT License**. You are free to use, modify, and distribute this software for personal or commercial applications.
+
+### Model License
+
+The `medgemma:latest` model is governed separately by **Google's Health AI Developer Foundations (HAI-DEF) terms of use** and is not covered by this repository's MIT license. Model use is subject to those terms.
+
+→ [google/medgemma-4b-it on Hugging Face](https://huggingface.co/google/medgemma-4b-it)
 
 ---
 
